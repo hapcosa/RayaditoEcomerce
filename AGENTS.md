@@ -68,11 +68,18 @@ npm run typecheck
 ## Reglas de Git (obligatorias)
 > **Nada se commitea ni se sube directo a `master`.**
 
-1. **Un cambio = su propia rama en su propio worktree.**
+1. **Un cambio = su propia rama en su propio worktree, reclamado en el tablero.**
    ```bash
-   git worktree add ../rayadito-<tarea> -b <tipo>/<descripcion-corta>
+   scripts/agent-task.py list        # ¿alguien ya tiene la tarea? si sí, para y coordina
+   scripts/agent-task.py start <tarea> --task <fase>/<tarea> --agent <claude|codex|…> \
+       --path ../rayadito-<tarea> --branch <tipo>/<descripcion-corta>
    # tipos: feat, fix, chore, docs, refactor, test
+   # (equivale a git fetch + git worktree add desde origin/master + anotar el reclamo)
    ```
+   En Claude Code el hook `.claude/hooks/worktree_owner.py` bloquea escribir en
+   un worktree reclamado por otra sesión u otro agente. Metodología completa
+   (tablero, decisiones en el plan, briefs, revisión cruzada):
+   [`docs/AGENTES.md`](docs/AGENTES.md).
 2. Trabaja y commitea **en esa rama** (nunca en `master`).
 3. Al terminar: `git push -u origin <rama>` y abre un **Pull Request** hacia `master`
    (`gh pr create --base master`).
