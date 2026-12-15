@@ -186,7 +186,7 @@ NEXT_PUBLIC_SITE_URL=https://piedrasdelrayadito.cl
 
 NEXT_PUBLIC_CONTACT_EMAIL=contacto@piedrasdelrayadito.cl
 NEXT_PUBLIC_INSTAGRAM_URL=https://instagram.com/piedrasdelrayadito
-NEXT_PUBLIC_WHATSAPP_URL=https://wa.me/56950416291
+NEXT_PUBLIC_WHATSAPP_URL=https://wa.me/56950415281
 ```
 
 > Con el mismo dominio para ambos, `mediaUrl()` deja de cruzar orígenes y las
